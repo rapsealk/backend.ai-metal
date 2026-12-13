@@ -540,7 +540,7 @@ class DeploymentDBSource:
 
     async def _read_replica_ids(
         self, r: V2ReadOps, deployment_ids: Sequence[DeploymentID]
-    ) -> dict[DeploymentID, list[uuid.UUID]]:
+    ) -> dict[DeploymentID, list[ReplicaID]]:
         """The replica ids each named deployment holds, by the deployment id."""
         if not deployment_ids:
             return {}
@@ -558,7 +558,7 @@ class DeploymentDBSource:
                 ],
             ),
         )
-        replica_ids: dict[DeploymentID, list[uuid.UUID]] = {
+        replica_ids: dict[DeploymentID, list[ReplicaID]] = {
             deployment_id: [] for deployment_id in deployment_ids
         }
         for replica in result.items:
